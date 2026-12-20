@@ -6,8 +6,9 @@ const name = fs.readdirSync(inDir)[0];
 const buf = fs.readFileSync(inDir + "/" + name);
 
 // Count lines: every LF ends a line; a trailing LF starts no further line.
+// indexOf scans natively, far faster than a JS byte loop over megabytes.
 let lines = 0;
-for (let i = 0; i < buf.length; i++) if (buf[i] === 10) lines++;
+for (let p = buf.indexOf(10); p >= 0; p = buf.indexOf(10, p + 1)) lines++;
 if (buf.length > 0 && buf[buf.length - 1] !== 10) lines++;
 
 const out = Buffer.alloc(lines * 11);
